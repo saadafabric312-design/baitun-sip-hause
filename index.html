@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#5A1F1F">
+<title>Объект Воронцовка — СИП-дом 81 м² | Baitun Stroy</title>
+<meta property="og:title" content="СИП-дом 81 м² в Воронцовке от Baitun Stroy">
+<meta property="og:description" content="8.5 × 9.5 м под ключ. Сборка на участке 5-7 дней. Штраф $50/день за просрочку.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: hidden; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, #f8f9fb 0%, #eef2f7 100%);
+  color: #1d1d1f;
+  min-height: 100vh;
+  line-height: 1.55;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.header { text-align: center; margin-bottom: 24px; padding: 24px 0 16px; }
+.brand { font-size: 14px; color: #86868b; margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase; }
+.object-title { font-size: 32px; font-weight: 700; color: #1d1d1f; margin-bottom: 6px; letter-spacing: -0.5px; }
+.object-sub { font-size: 16px; color: #86868b; }
+
+.meta-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.meta-cell { text-align: center; padding: 4px; }
+.meta-cell b { display: block; font-size: 18px; font-weight: 600; color: #1d1d1f; margin-bottom: 2px; }
+.meta-cell span { font-size: 12px; color: #86868b; }
+
+.variant-toggle {
+  display: flex;
+  background: #e5e5ea;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 12px;
+  gap: 4px;
+}
+.variant-toggle button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #515154;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.variant-toggle button.active {
+  background: white;
+  color: #1d1d1f;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.canvas-box {
+  position: relative;
+  width: 100%;
+  height: 62vh;
+  min-height: 420px;
+  max-height: 620px;
+  background: #87B8D9;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: grab;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  -webkit-tap-highlight-color: transparent;
+}
+.canvas-box:active { cursor: grabbing; }
+#three-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hint { font-size: 12px; color: #86868b; text-align: center; margin-bottom: 12px; user-select: none; }
+
+.btn-row { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; justify-content: center; }
+.btn-row button {
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid #d2d2d7;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 40px;
+  font-family: inherit;
+}
+.btn-row button:hover { background: #f5f5f7; }
+.btn-row button:active { transform: scale(0.97); }
+.btn-row button.active { background: #1d1d1f; color: white; border-color: #1d1d1f; }
+
+.section {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #e5e5ea;
+}
+.section h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #1d1d1f;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.section h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+  margin-top: 16px;
+  color: #1d1d1f;
+  font-weight: 600;
+}
+.section h3:first-child { margin-top: 0; }
+.section p { color: #515154; margin-bottom: 10px; font-size: 15px; }
+.section p strong { color: #1d1d1f; }
+.section ul { margin-left: 20px; margin-bottom: 12px; }
+.section ul li { color: #515154; margin-bottom: 6px; font-size: 15px; }
+
+.plan-wrapper {
+  display: flex;
+  justify-content: center;
+  background: #f5f5f7;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.plan-svg { max-width: 100%; height: auto; }
+
+.fact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.fact-card {
+  background: #f5f5f7;
+  padding: 16px;
+  border-radius: 10px;
+  border-left: 3px solid #5A1F1F;
+}
+.fact-card .num { font-size: 24px; font-weight: 700; color: #5A1F1F; line-height: 1; margin-bottom: 4px; }
+.fact-card .label { font-size: 13px; color: #515154; font-weight: 500; }
+
+.bonus-block {
+  background: linear-gradient(135deg, #fff8e7 0%, #ffe9c0 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 12px 0;
+  border: 1px solid #ffd089;
+}
+.bonus-block.gold { background: linear-gradient(135deg, #fff0d4 0%, #ffd089 100%); }
+.bonus-title { font-weight: 600; color: #6b4500; margin-bottom: 8px; font-size: 15px; }
+.bonus-options { margin-top: 8px; }
+.bonus-option { padding: 8px 0; color: #515154; font-size: 14px; border-bottom: 1px dashed rgba(107,69,0,0.2); }
+.bonus-option:last-child { border-bottom: none; }
+.bonus-option b { color: #6b4500; }
+
+.terrace-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+.terrace-feature { background: #f5f5f7; padding: 12px; border-radius: 8px; font-size: 14px; color: #515154; }
+.terrace-feature b { display: block; color: #1d1d1f; margin-bottom: 2px; font-size: 14px; }
+
+.guarantee {
+  background: #f0f7ff;
+  border-left: 4px solid #007aff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+.guarantee .label { font-size: 13px; color: #007aff; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.guarantee p { color: #1d1d1f; font-size: 15px; margin: 0; }
+
+.cta {
+  background: linear-gradient(135deg, #5A1F1F 0%, #8B3A3A 100%);
+  color: white;
+  padding: 36px 24px;
+  border-radius: 20px;
+  text-align: center;
+  margin: 24px 0 16px;
+}
+.cta h2 { font-size: 26px; margin-bottom: 8px; color: white; font-weight: 700; }
+.cta p { color: rgba(255,255,255,0.92); font-size: 16px; margin-bottom: 8px; }
+.cta .price-fix {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin: 12px 0 24px;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: white;
+  color: #1d1d1f;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.15s;
+}
+.cta-btn:active { transform: scale(0.97); }
+.cta-btn.wa { background: #25d366; color: white; }
+
+.footer { text-align: center; color: #86868b; font-size: 12px; padding: 20px 0; }
+
+.loading {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  background: linear-gradient(180deg, #87B8D9 0%, #B8D4E8 100%);
+  color: white; font-size: 16px; font-weight: 500; z-index: 10;
+  transition: opacity 0.6s;
+}
+.loading.hidden { opacity: 0; pointer-events: none; }
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: white; border-radius: 50%;
+  animation: spin 1s linear infinite; margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .container { padding: 12px; }
+  .object-title { font-size: 24px; }
+  .canvas-box { height: 55vh; min-height: 360px; }
+  .btn-row button { padding: 8px 11px; font-size: 12px; }
+  .meta-cell b { font-size: 15px; }
+  .section { padding: 18px; }
+  .section h2 { font-size: 19px; }
+  .cta { padding: 28px 18px; }
+  .cta h2 { font-size: 21px; }
+  .cta-buttons { flex-direction: column; }
+  .cta-btn { width: 100%; justify-content: center; }
+  .fact-card .num { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="brand">Baitun Stroy · СИП-дома под ключ</div>
+    <h1 class="object-title">Объект Воронцовка</h1>
+    <div class="object-sub">Одноэтажный дом 8.5 × 9.5 м · 81 м²</div>
+  </div>
+  
+  <div class="meta-row">
+    <div class="meta-cell"><b>81 м²</b><span>Общая площадь</span></div>
+    <div class="meta-cell"><b>2</b><span>Спальни</span></div>
+    <div class="meta-cell"><b>27 м²</b><span>Зал</span></div>
+    <div class="meta-cell"><b>17 м²</b><span>Кухня</span></div>
+    <div class="meta-cell"><b>45 дней</b><span>Срок</span></div>
+  </div>
+  
+  <div class="variant-toggle">
+    <button id="vBase" class="active" onclick="switchVariant('base', this)">Базовый</button>
+    <button id="vTerrace" onclick="switchVariant('terrace', this)">С террасой</button>
+  </div>
+  
+  <div class="canvas-box">
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>Загружаем 3D-модель…</div>
+    </div>
+    <canvas id="three-canvas"></canvas>
+  </div>
+  
+  <p class="hint">Зажмите экран и крутите · двумя пальцами приблизить</p>
+  
+  <div class="btn-row">
+    <button onclick="setView('iso', this)" class="active">Перспектива</button>
+    <button onclick="setView('front', this)">Фасад</button>
+    <button onclick="setView('back', this)">Сзади</button>
+    <button onclick="setView('side', this)">Сбоку</button>
+    <button onclick="setView('aerial', this)">С высоты</button>
+    <button onclick="setView('top', this)">План сверху</button>
+  </div>
+  
+  <div class="section">
+    <h2>Планировка</h2>
+    <p>Зонирование разведено: спальни на тихой стороне, гостиная зона — на солнечной.</p>
+    
+    <div class="plan-wrapper">
+      <svg class="plan-svg" viewBox="0 0 520 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#86868b" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        
+        <rect x="40" y="40" width="440" height="520" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+        
+        <rect x="40" y="40" width="220" height="160" fill="#FBE0E8" stroke="#1d1d1f" stroke-width="1.5"/>
+        <rect x="260" y="40" width="220" height="160" fill="#FBE0E8" stroke="#1d1d1f" stroke-width="1.5"/>
+        <rect x="40" y="200" width="310" height="240" fill="#DCEAF8" stroke="#1d1d1f" stroke-width="1.5"/>
+        <rect x="350" y="200" width="130" height="105" fill="#FDE5BA" stroke="#1d1d1f" stroke-width="1.5"/>
+        <rect x="350" y="305" width="130" height="135" fill="#EAE7D9" stroke="#1d1d1f" stroke-width="1.5"/>
+        <rect x="40" y="440" width="440" height="120" fill="#D6F1E4" stroke="#1d1d1f" stroke-width="1.5"/>
+        
+        <text x="150" y="115" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">СПАЛЬНЯ 1</text>
+        <text x="150" y="135" text-anchor="middle" font-size="13" fill="#515154">12.75 м²</text>
+        <text x="150" y="155" text-anchor="middle" font-size="11" fill="#86868b">4.25 × 3.0 м</text>
+        
+        <text x="370" y="115" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">СПАЛЬНЯ 2</text>
+        <text x="370" y="135" text-anchor="middle" font-size="13" fill="#515154">12.75 м²</text>
+        <text x="370" y="155" text-anchor="middle" font-size="11" fill="#86868b">4.25 × 3.0 м</text>
+        
+        <text x="195" y="305" text-anchor="middle" font-size="18" font-weight="600" fill="#1d1d1f">ЗАЛ</text>
+        <text x="195" y="328" text-anchor="middle" font-size="14" fill="#515154">27 м²</text>
+        <text x="195" y="346" text-anchor="middle" font-size="11" fill="#86868b">6.0 × 4.5 м</text>
+        
+        <text x="415" y="245" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">САН УЗЕЛ</text>
+        <text x="415" y="265" text-anchor="middle" font-size="11" fill="#515154">5 м²</text>
+        <text x="415" y="282" text-anchor="middle" font-size="10" fill="#86868b">2.5 × 2.0 м</text>
+        
+        <text x="415" y="360" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1f">ПРИХОЖАЯ</text>
+        <text x="415" y="380" text-anchor="middle" font-size="11" fill="#515154">6 м²</text>
+        <text x="415" y="397" text-anchor="middle" font-size="10" fill="#86868b">2.5 × 2.5 м</text>
+        
+        <text x="260" y="495" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">КУХНЯ</text>
+        <text x="260" y="517" text-anchor="middle" font-size="14" fill="#515154">17 м²</text>
+        <text x="260" y="535" text-anchor="middle" font-size="11" fill="#86868b">8.5 × 2.0 м</text>
+        
+        <line x1="430" y1="440" x2="430" y2="455" stroke="#1d1d1f" stroke-width="3"/>
+        <line x1="430" y1="455" x2="455" y2="455" stroke="#1d1d1f" stroke-width="3"/>
+        <text x="442" y="475" font-size="10" fill="#86868b">вход</text>
+        
+        <rect x="100" y="38" width="40" height="4" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        <rect x="320" y="38" width="40" height="4" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        <rect x="38" y="280" width="4" height="40" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        <rect x="38" y="480" width="4" height="40" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        <rect x="478" y="240" width="4" height="20" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        <rect x="478" y="480" width="4" height="40" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        <rect x="120" y="558" width="40" height="4" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        <rect x="320" y="558" width="40" height="4" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+        
+        <text x="260" y="22" text-anchor="middle" font-size="12" fill="#86868b">8.5 м</text>
+        <text x="20" y="305" text-anchor="middle" font-size="12" fill="#86868b" transform="rotate(-90 20 305)">9.5 м</text>
+      </svg>
+    </div>
+    
+    <p style="text-align:center; color:#86868b; font-size:13px;">— окна · линия с разрывом — дверь</p>
+  </div>
+  
+  <div class="section">
+    <h2>Как мы строим</h2>
+    <p><strong>Метод домокомплекта.</strong> Все стены, перекрытия, проёмы и окна нарезаются и подгоняются на заводе по миллиметровым чертежам. На участок приезжает готовый дом — конструктор.</p>
+    <p><strong>Сборка на месте — 5–7 дней.</strong> Бригада из 4 человек собирает коробку с крышей за неделю. Никакого «годик-другой подождёте».</p>
+    <p><strong>Остекление по проекту.</strong> В финальном проекте — 8 окон Rehau стандарт-серии и стальная входная дверь. Места под проёмы вырезаются на заводе — не нужно долбить стены.</p>
+    
+    <div class="fact-row">
+      <div class="fact-card"><div class="num">45</div><div class="label">дней под ключ от старта работ</div></div>
+      <div class="fact-card"><div class="num">5–7</div><div class="label">дней монтаж на участке</div></div>
+      <div class="fact-card"><div class="num">50 лет</div><div class="label">гарантия на конструктив</div></div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <h2>Гарантии в договоре</h2>
+    
+    <div class="guarantee">
+      <div class="label">Финансовая ответственность</div>
+      <p><strong>$50 за каждый день просрочки.</strong> Если опаздываем — платим вам. Не на словах, а в подписанном договоре.</p>
+    </div>
+    
+    <div class="guarantee" style="background:#fff5f0; border-color:#ff9500;">
+      <div class="label" style="color:#cc7700;">Фиксация цены</div>
+      <p><strong>Цена в договоре не растёт ни на сом.</strong> Аванс 40% при подписании — и сумма заморожена до сдачи.</p>
+    </div>
+    
+    <p style="margin-top:14px;">Чтобы зафиксировать цену <strong>прямо сейчас</strong> — внесите задаток <strong>$200</strong>. Сумма входит в авансовый платёж при подписании. Если передумаете в течение 7 дней — возвращаем без вопросов.</p>
+  </div>
+  
+  <div class="section terrace-section" id="terraceInfo" style="display:none;">
+    <h2>Терраса 4 × 3 м</h2>
+    <p>12 м² крытой террасы по южной стороне дома. Стандартный размер — идеально для семейного отдыха и приёма гостей.</p>
+    
+    <h3>Что внутри</h3>
+    <ul>
+      <li>Деревянный пол из лиственницы</li>
+      <li>Навес — продолжение крыши дома</li>
+      <li>Ротанговый круглый стол + 2–3 кресла (в комплекте)</li>
+      <li>Перила по периметру — художественная ковка с узором</li>
+      <li>Освещение точечное по периметру навеса</li>
+    </ul>
+    
+    <h3>Зачем оно вам</h3>
+    <div class="terrace-features">
+      <div class="terrace-feature"><b>+15% к стоимости дома</b>при перепродаже</div>
+      <div class="terrace-feature"><b>Защита фасада</b>от дождя и солнца</div>
+      <div class="terrace-feature"><b>Зона приёма гостей</b>не занимая зал</div>
+      <div class="terrace-feature"><b>Утренний кофе</b>не выходя из дома</div>
+      <div class="terrace-feature"><b>Ковка</b>стиль и долговечность</div>
+      <div class="terrace-feature"><b>+12 м² жизни</b>под крышей дома</div>
+    </div>
+    
+    <p style="margin-top:16px;"><strong>Стоимость террасы:</strong> +280 000 сом к базовой цене дома. Включено: настил, навес, ротанг-комплект, кованые перила, освещение.</p>
+  </div>
+  
+  <div class="section">
+    <h2>Бонусы при подписании</h2>
+    
+    <div class="bonus-block gold">
+      <div class="bonus-title">🏠 При заключении договора ПОД КЛЮЧ</div>
+      <div class="bonus-options">
+        <div class="bonus-option"><b>Вариант 1:</b> Солнечная панель водонагрева — бесплатно горячая вода круглый год</div>
+        <div class="bonus-option"><b>Вариант 2:</b> Кухонный гарнитур до 3 метров — заезжаете и сразу готовите</div>
+      </div>
+    </div>
+    
+    <div class="bonus-block">
+      <div class="bonus-title">🔨 При заключении договора ПОД САМООТДЕЛКУ</div>
+      <div class="bonus-options">
+        <div class="bonus-option"><b>В подарок:</b> Кондиционер Otex 07 BTU в спальню + монтаж</div>
+        <div class="bonus-option" style="border:none;"><b>Охлаждает</b> до 20 м² · устанавливаем мы · работает с первого дня заезда</div>
+      </div>
+    </div>
+    
+    <p style="margin-top:14px; font-size:13px; color:#86868b;">Бонус выбирается один и фиксируется в договоре.</p>
+  </div>
+  
+  <div class="cta">
+    <h2>Зафиксируйте цену сегодня</h2>
+    <p>Через 3 дня завод поднимет прайс — это случается раз в квартал. Внесли $200 — цена ваша.</p>
+    <div class="price-fix">Задаток $200 · возврат 7 дней · вычитается из аванса</div>
+    <div class="cta-buttons">
+      <!-- Первая кнопка: Горячий лид (закрытие на сделку) -->
+      <a href="https://wa.me/996500551405?text=Здравствуйте!%20Хочу%20зафиксировать%20цену%20на%20дом%2081%20кв.м%20в%20Воронцовке." target="_blank" class="cta-btn wa">
+        Зафиксировать цену (WhatsApp)
+      </a>
+      
+      <!-- Вторая кнопка: Теплый лид (консультация) -->
+      <a href="https://wa.me/996500551405?text=Здравствуйте!%20У%20меня%20есть%20вопросы%20по%20проекту%20Воронцовка,%20хочу%20получить%20консультацию." target="_blank" class="cta-btn" style="border-color: #25d366; color: #1d1d1f;">
+        Задать вопрос в WhatsApp
+      </a>
+    </div>
+  </div>
+  
+  <div class="footer">
+    Baitun Stroy · Бишкек · Воронцовка<br>
+    baitun-stroy.com
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+  const W = 8.5, D = 9.5, H = 2.7, WT = 0.18;
+  const ROOF_H = 1.8;
+  const OVERHANG = 0.6;
+  const RIDGE_OFFSET = 2.8;
+  
+  const canvas = document.getElementById('three-canvas');
+  const wrap = canvas.parentElement;
+  const loadingEl = document.getElementById('loading');
+  
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x9FC5E0, 35, 70);
+  
+  const skyGeom = new THREE.SphereGeometry(55, 32, 16);
+  const skyMat = new THREE.ShaderMaterial({
+    uniforms: {
+      topColor: { value: new THREE.Color(0x4A90D9) },
+      bottomColor: { value: new THREE.Color(0xC8E0F0) },
+      offset: { value: 10 },
+      exponent: { value: 0.7 }
+    },
+    vertexShader: 'varying vec3 vWorldPosition; void main() { vec4 worldPosition = modelMatrix * vec4( position, 1.0 ); vWorldPosition = worldPosition.xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }',
+    fragmentShader: 'uniform vec3 topColor; uniform vec3 bottomColor; uniform float offset; uniform float exponent; varying vec3 vWorldPosition; void main() { float h = normalize( vWorldPosition + offset ).y; gl_FragColor = vec4( mix( bottomColor, topColor, max( pow( max( h, 0.0 ), exponent ), 0.0 ) ), 1.0 ); }',
+    side: THREE.BackSide
+  });
+  scene.add(new THREE.Mesh(skyGeom, skyMat));
+  
+  const aspect = wrap.clientWidth / wrap.clientHeight;
+  const camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 100);
+  
+  const views = {
+    iso: { theta: Math.PI * 0.7, phi: Math.PI * 0.42, radius: 24 },
+    front: { theta: Math.PI / 2, phi: Math.PI * 0.47, radius: 19 },
+    back: { theta: -Math.PI / 2, phi: Math.PI * 0.47, radius: 19 },
+    side: { theta: 0, phi: Math.PI * 0.47, radius: 19 },
+    aerial: { theta: Math.PI * 0.7, phi: Math.PI * 0.2, radius: 27 },
+    top: { theta: -Math.PI / 2, phi: 0.05, radius: 18 }
+  };
+  
+  let theta = views.iso.theta;
+  let phi = views.iso.phi;
+  let radius = views.iso.radius;
+  const target = new THREE.Vector3(W/2, 1.5, D/2);
+  
+  function updateCamera() {
+    camera.position.x = target.x + radius * Math.sin(phi) * Math.cos(theta);
+    camera.position.z = target.z + radius * Math.sin(phi) * Math.sin(theta);
+    camera.position.y = target.y + radius * Math.cos(phi);
+    camera.lookAt(target);
+  }
+  updateCamera();
+  
+  scene.add(new THREE.AmbientLight(0xC8D8E8, 0.35));
+  
+  const hemiLight = new THREE.HemisphereLight(0xB8DEF0, 0x6B8A4F, 0.6);
+  hemiLight.position.set(0, 30, 0);
+  scene.add(hemiLight);
+  
+  const sun = new THREE.DirectionalLight(0xFFE9C0, 1.1);
+  sun.position.set(18, 28, 12);
+  sun.castShadow = true;
+  sun.shadow.mapSize.width = 2048;
+  sun.shadow.mapSize.height = 2048;
+  sun.shadow.camera.left = -24;
+  sun.shadow.camera.right = 24;
+  sun.shadow.camera.top = 24;
+  sun.shadow.camera.bottom = -24;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun);
+  
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(90, 90),
+    new THREE.MeshLambertMaterial({ color: 0x6B8A4F })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(W/2, -0.1, D/2);
+  ground.receiveShadow = true;
+  scene.add(ground);
+  
+  const yard = new THREE.Mesh(
+    new THREE.PlaneGeometry(W + 6, D + 8),
+    new THREE.MeshLambertMaterial({ color: 0x7DA858 })
+  );
+  yard.rotation.x = -Math.PI / 2;
+  yard.position.set(W/2, -0.08, D/2 + 1);
+  yard.receiveShadow = true;
+  scene.add(yard);
+  
+  const path = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.4, 5),
+    new THREE.MeshLambertMaterial({ color: 0xC9B89E })
+  );
+  path.rotation.x = -Math.PI / 2;
+  path.position.set(7.25, -0.06, D + 6);
+  path.receiveShadow = true;
+  scene.add(path);
+  
+  const foundation = new THREE.Mesh(
+    new THREE.BoxGeometry(W + 0.6, 0.5, D + 0.6),
+    new THREE.MeshLambertMaterial({ color: 0x5F5F5F })
+  );
+  foundation.position.set(W/2, 0.15, D/2);
+  foundation.castShadow = true;
+  foundation.receiveShadow = true;
+  scene.add(foundation);
+  
+  const wallMat = new THREE.MeshPhongMaterial({ color: 0xF4E8D2, shininess: 5 });
+  
+  function makeWall(x1, z1, x2, z2) {
+    const length = Math.hypot(x2-x1, z2-z1);
+    const geom = new THREE.BoxGeometry(length, H, WT);
+    const w = new THREE.Mesh(geom, wallMat);
+    const angle = Math.atan2(z2-z1, x2-x1);
+    w.position.set((x1+x2)/2, H/2 + 0.4, (z1+z2)/2);
+    w.rotation.y = -angle;
+    w.castShadow = true;
+    w.receiveShadow = true;
+    scene.add(w);
+  }
+  
+  makeWall(0, 0, W, 0);
+  makeWall(0, D, W, D);
+  makeWall(0, 0, 0, D);
+  makeWall(W, 0, W, D);
+  
+  function makeWindow(x, y, z, w, h, rot) {
+    const group = new THREE.Group();
+    const frame = new THREE.Mesh(
+      new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.05),
+      new THREE.MeshPhongMaterial({ color: 0xFFFFFF, shininess: 10 })
+    );
+    frame.castShadow = true;
+    group.add(frame);
+    const glass = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshPhongMaterial({ color: 0x4A90C8, transparent: true, opacity: 0.7, shininess: 100, specular: 0xFFFFFF, side: THREE.DoubleSide })
+    );
+    glass.position.z = 0.03;
+    group.add(glass);
+    const dMat = new THREE.MeshPhongMaterial({ color: 0xFFFFFF });
+    const hDiv = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, 0.04), dMat);
+    hDiv.position.z = 0.04;
+    group.add(hDiv);
+    const vDiv = new THREE.Mesh(new THREE.BoxGeometry(0.04, h, 0.04), dMat);
+    vDiv.position.z = 0.04;
+    group.add(vDiv);
+    const sill = new THREE.Mesh(
+      new THREE.BoxGeometry(w + 0.22, 0.06, 0.18),
+      new THREE.MeshPhongMaterial({ color: 0xFFFFFF, shininess: 10 })
+    );
+    sill.position.set(0, -h/2 - 0.1, 0.06);
+    sill.castShadow = true;
+    group.add(sill);
+    group.position.set(x, y, z);
+    group.rotation.y = rot || 0;
+    scene.add(group);
+  }
+  
+  makeWindow(2.125, 1.6, -0.02, 1.4, 1.2, 0);
+  makeWindow(6.375, 1.6, -0.02, 1.4, 1.2, 0);
+  makeWindow(-0.02, 1.6, 5, 1.5, 1.2, Math.PI/2);
+  makeWindow(-0.02, 1.6, 8.5, 1.5, 1.2, Math.PI/2);
+  makeWindow(W + 0.02, 1.9, 4, 0.6, 0.6, -Math.PI/2);
+  makeWindow(W + 0.02, 1.6, 8.5, 1.5, 1.2, -Math.PI/2);
+  makeWindow(2, 1.6, D + 0.02, 1.5, 1.2, Math.PI);
+  makeWindow(4.5, 1.6, D + 0.02, 1.5, 1.2, Math.PI);
+  
+  const doorGroup = new THREE.Group();
+  const doorFrame = new THREE.Mesh(
+    new THREE.BoxGeometry(1.1, 2.3, 0.05),
+    new THREE.MeshPhongMaterial({ color: 0xFFFFFF, shininess: 10 })
+  );
+  doorFrame.castShadow = true;
+  doorGroup.add(doorFrame);
+  const door = new THREE.Mesh(
+    new THREE.BoxGeometry(0.95, 2.15, 0.06),
+    new THREE.MeshPhongMaterial({ color: 0x4A2410, shininess: 30 })
+  );
+  door.position.z = 0.04;
+  door.castShadow = true;
+  doorGroup.add(door);
+  const handle = new THREE.Mesh(
+    new THREE.SphereGeometry(0.05, 8, 8),
+    new THREE.MeshPhongMaterial({ color: 0xC8C8C8, shininess: 100, specular: 0xFFFFFF })
+  );
+  handle.position.set(0.3, -0.1, 0.1);
+  doorGroup.add(handle);
+  doorGroup.position.set(7.25, 1.5, D + 0.04);
+  doorGroup.rotation.y = Math.PI;
+  scene.add(doorGroup);
+  
+  const step = new THREE.Mesh(
+    new THREE.BoxGeometry(1.6, 0.15, 0.6),
+    new THREE.MeshLambertMaterial({ color: 0x808080 })
+  );
+  step.position.set(7.25, 0.45, D + 0.35);
+  step.castShadow = true;
+  step.receiveShadow = true;
+  scene.add(step);
+  
+  function buildHipRoof(ridgeOffset) {
+    const group = new THREE.Group();
+    const baseY = H + 0.4;
+    const ridgeY = baseY + ROOF_H;
+    const ro = ridgeOffset !== undefined ? ridgeOffset : RIDGE_OFFSET;
+    
+    const fl = [-OVERHANG, baseY, -OVERHANG];
+    const fr = [W + OVERHANG, baseY, -OVERHANG];
+    const br = [W + OVERHANG, baseY, D + OVERHANG];
+    const bl = [-OVERHANG, baseY, D + OVERHANG];
+    const rf = [W/2, ridgeY, ro];
+    const rb = [W/2, ridgeY, D - ro];
+    
+    const roofMat = new THREE.MeshPhongMaterial({ color: 0x5A1F1F, shininess: 25, specular: 0x331010, side: THREE.DoubleSide });
+    
+    function makeFace(verts, indices) {
+      const geom = new THREE.BufferGeometry();
+      const positions = new Float32Array(verts.length * 3);
+      for (let i = 0; i < verts.length; i++) {
+        positions[i*3] = verts[i][0];
+        positions[i*3+1] = verts[i][1];
+        positions[i*3+2] = verts[i][2];
+      }
+      geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geom.setIndex(indices);
+      geom.computeVertexNormals();
+      const mesh = new THREE.Mesh(geom, roofMat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+    
+    group.add(makeFace([fl, fr, rf], [0, 1, 2]));
+    group.add(makeFace([br, bl, rb], [0, 1, 2]));
+    group.add(makeFace([fl, rf, rb, bl], [0, 1, 2, 0, 2, 3]));
+    group.add(makeFace([fr, br, rb, rf], [0, 1, 2, 0, 2, 3]));
+    
+    const ridge = new THREE.Mesh(
+      new THREE.BoxGeometry(0.15, 0.1, D - 2*ro + 0.1),
+      new THREE.MeshPhongMaterial({ color: 0x3A1010 })
+    );
+    ridge.position.set(W/2, ridgeY + 0.05, D/2);
+    ridge.castShadow = true;
+    group.add(ridge);
+    
+    return group;
+  }
+  scene.add(buildHipRoof());
+  
+  const terraceGroup = new THREE.Group();
+  
+  const tDeck = new THREE.Mesh(
+    new THREE.BoxGeometry(4, 0.15, 3),
+    new THREE.MeshLambertMaterial({ color: 0x8B6B47 })
+  );
+  tDeck.position.set(4.25, 0.42, D + 1.5);
+  tDeck.castShadow = true;
+  tDeck.receiveShadow = true;
+  terraceGroup.add(tDeck);
+  
+  const canopySupports = [
+    [2.25, D + 0.05], [6.25, D + 0.05], [2.25, D + 2.95], [6.25, D + 2.95]
+  ];
+  canopySupports.forEach(p => {
+    const post = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.08, 0.08, 2.5, 8),
+      new THREE.MeshLambertMaterial({ color: 0x4A2410 })
+    );
+    post.position.set(p[0], 1.75, p[1]);
+    post.castShadow = true;
+    terraceGroup.add(post);
+  });
+  
+  const canopy = new THREE.Mesh(
+    new THREE.BoxGeometry(4.4, 0.1, 3.2),
+    new THREE.MeshLambertMaterial({ color: 0x5A1F1F })
+  );
+  canopy.position.set(4.25, 3.1, D + 1.5);
+  canopy.castShadow = true;
+  canopy.receiveShadow = true;
+  terraceGroup.add(canopy);
+  
+  const railMat = new THREE.MeshPhongMaterial({ color: 0x1a1a1a, shininess: 50 });
+  
+  function buildIronRailing(x1, z1, x2, z2, y) {
+    const grp = new THREE.Group();
+    const length = Math.hypot(x2-x1, z2-z1);
+    const angle = Math.atan2(z2-z1, x2-x1);
+    
+    const topRail = new THREE.Mesh(new THREE.BoxGeometry(length, 0.05, 0.05), railMat);
+    topRail.position.y = 0.95;
+    topRail.castShadow = true;
+    grp.add(topRail);
+    
+    const botRail = new THREE.Mesh(new THREE.BoxGeometry(length, 0.04, 0.04), railMat);
+    botRail.position.y = 0.1;
+    botRail.castShadow = true;
+    grp.add(botRail);
+    
+    const midRail = new THREE.Mesh(new THREE.BoxGeometry(length, 0.03, 0.03), railMat);
+    midRail.position.y = 0.55;
+    grp.add(midRail);
+    
+    const n = Math.floor(length / 0.18);
+    for (let i = 0; i <= n; i++) {
+      const px = -length/2 + (i * length / n);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.85, 0.025), railMat);
+      bar.position.set(px, 0.5, 0);
+      bar.castShadow = true;
+      grp.add(bar);
+      
+      if (i < n && i % 2 === 0) {
+        const decX = px + length/(n*2);
+        const dec = new THREE.Mesh(
+          new THREE.TorusGeometry(0.06, 0.012, 4, 12),
+          railMat
+        );
+        dec.position.set(decX, 0.55, 0);
+        dec.rotation.y = Math.PI/2;
+        grp.add(dec);
+      }
+    }
+    
+    grp.position.set((x1+x2)/2, y, (z1+z2)/2);
+    grp.rotation.y = -angle;
+    return grp;
+  }
+  
+  terraceGroup.add(buildIronRailing(2.25, D + 3, 6.25, D + 3, 0.5));
+  terraceGroup.add(buildIronRailing(2.25, D, 2.25, D + 3, 0.5));
+  terraceGroup.add(buildIronRailing(6.25, D, 6.25, D + 3, 0.5));
+  
+  const tableLeg = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.04, 0.06, 0.7, 12),
+    new THREE.MeshLambertMaterial({ color: 0xA67854 })
+  );
+  tableLeg.position.set(4.25, 0.86, D + 1.5);
+  tableLeg.castShadow = true;
+  terraceGroup.add(tableLeg);
+  
+  const tableTop = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.55, 0.55, 0.06, 24),
+    new THREE.MeshLambertMaterial({ color: 0xB8895E })
+  );
+  tableTop.position.set(4.25, 1.23, D + 1.5);
+  tableTop.castShadow = true;
+  tableTop.receiveShadow = true;
+  terraceGroup.add(tableTop);
+  
+  function makeChair(x, z, rotY) {
+    const ch = new THREE.Group();
+    const chMat = new THREE.MeshLambertMaterial({ color: 0xB8895E });
+    
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), chMat);
+    seat.position.y = 0.5;
+    seat.castShadow = true;
+    ch.add(seat);
+    
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 0.08), chMat);
+    back.position.set(0, 0.78, -0.21);
+    back.castShadow = true;
+    ch.add(back);
+    
+    [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]].forEach(p => {
+      const leg = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025, 0.03, 0.5, 6),
+        chMat
+      );
+      leg.position.set(p[0], 0.25, p[1]);
+      leg.castShadow = true;
+      ch.add(leg);
+    });
+    
+    ch.position.set(x, 0.42, z);
+    ch.rotation.y = rotY;
+    return ch;
+  }
+  
+  terraceGroup.add(makeChair(3.4, D + 1.5, Math.PI/2));
+  terraceGroup.add(makeChair(5.1, D + 1.5, -Math.PI/2));
+  terraceGroup.add(makeChair(4.25, D + 0.6, 0));
+  
+  const plantGeom = new THREE.SphereGeometry(0.25, 8, 6);
+  const plantMat = new THREE.MeshLambertMaterial({ color: 0x3A6B2E });
+  const potMat = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+  
+  [[2.5, D + 2.7], [6, D + 2.7]].forEach(p => {
+    const pot = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18, 0.14, 0.3, 12),
+      potMat
+    );
+    pot.position.set(p[0], 0.65, p[1]);
+    pot.castShadow = true;
+    terraceGroup.add(pot);
+    
+    const plant = new THREE.Mesh(plantGeom, plantMat);
+    plant.position.set(p[0], 0.95, p[1]);
+    plant.castShadow = true;
+    terraceGroup.add(plant);
+  });
+  
+  terraceGroup.visible = false;
+  scene.add(terraceGroup);
+  
+  function makeTree(x, z, scale) {
+    scale = scale || 1;
+    const tree = new THREE.Group();
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14*scale, 0.2*scale, 1.4*scale, 8),
+      new THREE.MeshLambertMaterial({ color: 0x5D3A1F })
+    );
+    trunk.position.y = 0.7 * scale;
+    trunk.castShadow = true;
+    tree.add(trunk);
+    const lMat = new THREE.MeshLambertMaterial({ color: 0x3A6B2E });
+    const l1 = new THREE.Mesh(new THREE.SphereGeometry(1.1*scale, 10, 8), lMat);
+    l1.position.set(0.1*scale, 2.2*scale, 0); l1.castShadow = true; tree.add(l1);
+    const l2 = new THREE.Mesh(new THREE.SphereGeometry(0.9*scale, 10, 8), lMat);
+    l2.position.set(-0.2*scale, 2.9*scale, 0); l2.castShadow = true; tree.add(l2);
+    const l3 = new THREE.Mesh(new THREE.SphereGeometry(0.7*scale, 10, 8), new THREE.MeshLambertMaterial({ color: 0x4A7A3A }));
+    l3.position.y = 3.4 * scale; l3.castShadow = true; tree.add(l3);
+    tree.position.set(x, 0, z);
+    return tree;
+  }
+  
+  function makeBush(x, z, color, size) {
+    color = color || 0x4A7A3A;
+    size = size || 1;
+    const bush = new THREE.Group();
+    const mat = new THREE.MeshLambertMaterial({ color: color });
+    const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.45*size, 8, 6), mat);
+    b1.position.set(0, 0.35*size, 0); b1.castShadow = true; bush.add(b1);
+    const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.35*size, 8, 6), mat);
+    b2.position.set(0.35*size, 0.3*size, 0.1*size); b2.castShadow = true; bush.add(b2);
+    bush.position.set(x, 0, z);
+    return bush;
+  }
+  
+  scene.add(makeTree(-3.5, 1.5, 1.2));
+  scene.add(makeTree(-4, 5, 1.5));
+  scene.add(makeTree(-3, 9, 1.0));
+  scene.add(makeTree(12, 1.5, 1.1));
+  scene.add(makeTree(12.5, 6, 1.3));
+  scene.add(makeTree(11.5, 10, 1.0));
+  scene.add(makeTree(2, -3, 0.9));
+  scene.add(makeTree(6, -3.5, 1.1));
+  scene.add(makeBush(-1, 7, 0x4A7A3A, 1));
+  scene.add(makeBush(10, 4.5, 0x5A8A4A, 1));
+  scene.add(makeBush(9.5, 0.5, 0x4A7A3A, 0.8));
+  scene.add(makeBush(-0.5, 2, 0x6B9A5A, 0.9));
+  
+  for (let i = 0; i < 22; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const d = 14 + Math.random() * 16;
+    const tx = W/2 + Math.cos(a) * d;
+    const tz = D/2 + Math.sin(a) * d;
+    if (Math.abs(tx - W/2) < 7 && Math.abs(tz - D/2) < 7) continue;
+    scene.add(makeTree(tx, tz, 0.6 + Math.random() * 0.6));
+  }
+  
+  let mouseDown = false; let lastX = 0, lastY = 0;
+  wrap.addEventListener('mousedown', function(e) { mouseDown = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener('mouseup', function() { mouseDown = false; });
+  window.addEventListener('mousemove', function(e) {
+    if (!mouseDown) return;
+    const dx = e.clientX - lastX; const dy = e.clientY - lastY;
+    theta -= dx * 0.008;
+    phi = Math.max(0.05, Math.min(Math.PI/2 - 0.02, phi - dy * 0.008));
+    lastX = e.clientX; lastY = e.clientY;
+    updateCamera();
+  });
+  wrap.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    radius = Math.max(8, Math.min(45, radius + e.deltaY * 0.025));
+    updateCamera();
+  }, { passive: false });
+  
+  let touchX = 0, touchY = 0, pinchDist = 0;
+  wrap.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }
+    else if (e.touches.length === 2) { pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+  }, { passive: true });
+  wrap.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 1) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - touchX; const dy = e.touches[0].clientY - touchY;
+      theta -= dx * 0.008;
+      phi = Math.max(0.05, Math.min(Math.PI/2 - 0.02, phi - dy * 0.008));
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+      updateCamera();
+    } else if (e.touches.length === 2) {
+      e.preventDefault();
+      const newDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      radius = Math.max(8, Math.min(45, radius + (pinchDist - newDist) * 0.08));
+      pinchDist = newDist;
+      updateCamera();
+    }
+  }, { passive: false });
+  
+  window.setView = function(name, btn) {
+    const v = views[name]; if (!v) return;
+    theta = v.theta; phi = v.phi; radius = v.radius;
+    updateCamera();
+    document.querySelectorAll('.btn-row button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  };
+  
+  window.switchVariant = function(name, btn) {
+    document.querySelectorAll('.variant-toggle button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    terraceGroup.visible = (name === 'terrace');
+    document.getElementById('terraceInfo').style.display = (name === 'terrace') ? 'block' : 'none';
+  };
+  
+  window.addEventListener('resize', function() {
+    const w = wrap.clientWidth; const h = wrap.clientHeight;
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+  
+  function animate() { requestAnimationFrame(animate); renderer.render(scene, camera); }
+  animate();
+  setTimeout(function() { loadingEl.classList.add('hidden'); }, 300);
+})();
+</script>
+
+</body>
+</html>
